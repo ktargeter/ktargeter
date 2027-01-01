@@ -94,8 +94,7 @@ Ktargeter를 디버그 또는 개발한다면 다음의 방법을 이용해주�
 
 1. Gradle 및 Kotlin 플러그인을 로컬 Maven 저장소에 설치합니다.:
 ```sh
-./gradlew publishToMavenLocal -x signMavenPublication \
- -x signPluginMavenPublication -x signSimplePluginPluginMarkerMavenPublication
+./gradlew publishToMavenLocal -PRELEASE_SIGNING_ENABLED=false
 ```
 
 2. 프로젝트를 IntelliJ IDEA('Debug Kotlin Plugin' 환경)에서 Import합니다.
