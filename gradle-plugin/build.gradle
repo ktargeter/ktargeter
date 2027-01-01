@@ -28,3 +28,9 @@ signing {
     def signingPassword = findProperty('signingPass')
     useInMemoryPgpKeys(signingKey, signingPassword)
 }
+
+// Gradle 8.14 API jars carry newer Kotlin metadata than 1.7.0 accepts.
+// Remove once the build uses Kotlin 2.4.
+tasks.named("compileKotlin") {
+    kotlinOptions.freeCompilerArgs += "-Xskip-metadata-version-check"
+}
