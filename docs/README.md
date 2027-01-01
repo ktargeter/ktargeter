@@ -104,8 +104,7 @@ In order to debug/develop ktargeter, use the following steps:
 
 1. Install Gradle and Kotlin plugins into the local Maven repository:
 ```sh
-./gradlew publishToMavenLocal -x signMavenPublication \
- -x signPluginMavenPublication -x signSimplePluginPluginMarkerMavenPublication
+./gradlew publishToMavenLocal -PRELEASE_SIGNING_ENABLED=false
 ```
 
 2. Import the project to IntelliJ IDEA (the `Debug Kotlin Plugin` configuration
