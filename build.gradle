@@ -1,6 +1,5 @@
 plugins {
     id 'org.jetbrains.kotlin.jvm' version "${kotlinVersion}" apply false
-    id 'org.jetbrains.dokka' version '1.6.20' apply false
     id "com.vanniktech.maven.publish" version '0.20.0' apply false
 }
 
@@ -10,13 +9,26 @@ subprojects {
     }
 
     tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-        kotlinOptions {
-            jvmTarget = "1.8"
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8)
         }
     }
 
     tasks.withType(JavaCompile).configureEach {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+// Fork builds publish locally without access to the release signing key.
+// Never skip signing when the graph also publishes to a remote repository.
+gradle.taskGraph.whenReady { graph ->
+    def tasksToRun = graph.allTasks
+    if (!rootProject.findProperty('signingKey')?.trim() &&
+            tasksToRun.any { it instanceof org.gradle.api.publish.maven.tasks.PublishToMavenLocal } &&
+            !tasksToRun.any { it instanceof org.gradle.api.publish.maven.tasks.PublishToMavenRepository }) {
+        tasksToRun.findAll { it instanceof org.gradle.plugins.signing.Sign }.each {
+            it.enabled = false
+        }
     }
 }
