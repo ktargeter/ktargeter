@@ -4,15 +4,27 @@ plugins {
 }
 
 group 'org.ktargeter'
-version '0.3.0'
+version '0.4.0'
 
 dependencies {
     implementation "org.jetbrains.kotlin:kotlin-stdlib"
     compileOnly "org.jetbrains.kotlin:kotlin-compiler-embeddable:$kotlinVersion"
+    testImplementation "org.jetbrains.kotlin:kotlin-test-junit:$kotlinVersion"
 }
 
 signing {
     def signingKey = findProperty('signingKey')
     def signingPassword = findProperty('signingPass')
     useInMemoryPgpKeys(signingKey, signingPassword)
+}
+
+// Compile the fixture with the actual plugin jar, including its service descriptors.
+def pluginJar = tasks.named('jar', Jar).flatMap { it.archiveFile }
+tasks.named('compileTestKotlin') {
+    inputs.file(pluginJar)
+    compilerOptions.freeCompilerArgs.add(pluginJar.map { "-Xplugin=" + it.asFile.absolutePath })
+    ['get:OnGetter', 'set:OnSetter', 'field:OnField', 'get:OnBoth', 'get:Email'].each { spec ->
+        def (target, name) = spec.split(':')
+        compilerOptions.freeCompilerArgs.addAll('-P', "plugin:ktargeter:ktargeterAnnotation=${target}:org.ktargeter.${name}".toString())
+    }
 }

@@ -69,7 +69,7 @@ Pick a plugin version depending on the Kotlin version used in your project.
     </thead>
     <tbody>
     <tr>
-        <td>Kotlin 1.6 or newer</td>
+        <td>Kotlin 1.6</td>
         <td>Ktargeter 0.3.0</td>
     </tr>
     <tr>

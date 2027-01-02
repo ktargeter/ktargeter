@@ -1,3 +1,5 @@
+@file:OptIn(org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi::class)
+
 package org.ktargeter
 
 import org.jetbrains.kotlin.compiler.plugin.AbstractCliOption
